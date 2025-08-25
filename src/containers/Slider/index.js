@@ -7,14 +7,15 @@ const Slider = () => {
   const { data } = useData();
   const [index, setIndex] = useState(0);
 
-  const byDateDesc = data?.focus.sort((evtA, evtB) =>
-    new Date(evtA.date) < new Date(evtB.date) ? -1 : 1
+  // Tri du plus ancien au plus récent
+  const byDateAsc = data?.focus.sort((evtA, evtB) =>
+    new Date(evtA.date) - new Date(evtB.date)
   );
 
   const nextCard = () => {
-    if (!byDateDesc || byDateDesc.length === 0) return;
+    if (!byDateAsc || byDateAsc.length === 0) return;
     setTimeout(() => {
-      setIndex(index < byDateDesc.length -1 ? index + 1 : 0);
+      setIndex(index < byDateAsc.length - 1 ? index + 1 : 0);
     }, 5000);
   };
 
@@ -22,10 +23,9 @@ const Slider = () => {
     nextCard();
   });
 
-  
   return (
     <div className="SlideCardList">
-      {byDateDesc?.map((event, idx) => (
+      {byDateAsc?.map((event, idx) => (
         <div
           key={event.title}
           className={`SlideCard SlideCard--${
@@ -45,17 +45,17 @@ const Slider = () => {
 
       <div className="SlideCard__paginationContainer">
         <div className="SlideCard__pagination">
-          {byDateDesc?.map((event, radioIdx) => (
+          {byDateAsc?.map((event, radioIdx) => (
             <input
               key={event.title}
               type="radio"
               name="radio-button"
               checked={index === radioIdx}
+              readOnly
             />
           ))}
         </div>
       </div>
-      
     </div>
   );
 };
