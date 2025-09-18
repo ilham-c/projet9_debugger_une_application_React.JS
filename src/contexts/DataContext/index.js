@@ -31,12 +31,19 @@ export const DataProvider = ({ children }) => {
     getData();
   });
   
+  const events = data?.events??[]; 
+  const last = events.length > 0 ? events.reduce((latest, current) => 
+  new Date(current.date) > new Date(latest.date) ? current : latest  ) : null;
+
+
+
   return (
     <DataContext.Provider
       // eslint-disable-next-line react/jsx-no-constructed-context-values
       value={{
         data,
         error,
+        last,
       }}
     >
       {children}

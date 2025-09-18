@@ -1,6 +1,8 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import Home from "./index";
 
+
+
 describe("When Form is created", () => {
   it("a list of fields card is displayed", async () => {
     render(<Home />);
@@ -29,16 +31,27 @@ describe("When Form is created", () => {
 
 
 describe("When a page is created", () => {
-  it("a list of events is displayed", () => {
-    // to implement
+  it("a list of events is displayed", async () => {
+    const { container } = render(<Home />);
+    await screen.findByRole('heading', { name: /Nos réalisations/i });
+    const events = container.querySelector("#events");
+    expect(events).toBeInTheDocument();
   })
-  it("a list a people is displayed", () => {
-    // to implement
+  it("a list a people is displayed", async () => {
+     render(<Home />);
+    await screen.getAllByTestId("card-image-testid");
+    await screen.findByText("Samira");
+    await screen.findByText("CEO");
   })
-  it("a footer is displayed", () => {
-    // to implement
+  it("a footer is displayed", async () => {
+    render(<Home />);
+    //  J'ai rajouté au footer un data testid //
+    await screen.findByTestId("footer"); 
   })
-  it("an event card, with the last event, is displayed", () => {
-    // to implement
+
+  it("an event card, with the last event, is displayed", async () => {
+    render(<Home />);
+    await screen.findByTestId("event-card");
+
   })
 });
